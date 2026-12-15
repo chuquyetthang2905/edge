@@ -1,0 +1,22 @@
+name: edge
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: edge-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx:/etc/nginx:ro
+      - ../sites:/sites:ro
+      - ./certs:/etc/letsencrypt:ro
+      - ./logs:/var/log/nginx
+    networks: [edge]
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  edge:
+    name: edge
